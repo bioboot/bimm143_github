@@ -1,0 +1,128 @@
+---
+title: "Class 08: Breast Cancer Mini Project"
+author: "Barry"
+format: pdf
+toc: true
+---
+
+## Background
+
+The goal of this mini-project is for you to explore a complete analysis using the machine learning techniques covered in class.
+
+Today we will analyze a biopsy data-set from fine needle aspiration (FNA) of breast mass.
+
+
+## Data Import
+
+The data is made available as a CSV file for download. We can read this with the `read.csv()` function:
+
+```{r}
+wisc.df <- read.csv("WisconsinCancer.csv", row.names=1)
+```
+
+Save the expert "diagnosis" for use later when we have our results from PCA etc. and remove this first diagnosis column form the data we actually use for our analysis `wisc.data`.
+
+```{r}
+diagnosis <- wisc.df$diagnosis
+wisc.data <- wisc.df[,-1]
+head(wisc.data, 3)
+```
+
+
+## Exploratory Analysis
+
+> Q1. How many observations are in this dataset?
+
+> Q2. How many of the observations have a malignant diagnosis?
+
+```{r}
+sum(wisc.df$diagnosis == "M")
+```
+```{r}
+table(wisc.df$diagnosis)
+```
+
+
+> Q3. How many variables/features in the data are suffixed with _mean?
+
+```{r}
+colnames(wisc.data)
+```
+
+
+
+
+
+## Principal Component Analysis (PCA)
+
+Before we do any analysis like PCA we most likely want to "scale" our data so certain columns with large ranges of values do not dominate just because of their units i.e. we set `scale=TRUE`
+
+```{r}
+wisc.pr <- prcomp(wisc.data, scale=TRUE )
+```
+
+Summary of results - i.e. how well are our PCs doing in terms of the variance they capture?
+
+```{r}
+summary(wisc.pr)
+```
+
+```{r}
+library(ggplot2)
+
+ggplot(wisc.pr$x) +
+  aes(PC1, PC2, col=as.factor(diagnosis) ) +
+  geom_point()
+```
+
+## Hierarchical Clustering
+
+Hierarchical Clustering on the original data is not particularly useful. In fact, it is hot mess!
+
+```{r}
+wisc.hclust <- hclust( dist(scale(wisc.data)) )
+plot(wisc.hclust)
+```
+## Combining methods
+
+But we can use our new "better" PC axis/variables, rather than the original variables to do clustering. I other words use the PCA results as input to Hierarchical Clustering:
+
+
+```{r}
+# Use first 4 PCs
+d <- dist(wisc.pr$x[,1:4])
+wisc.pr.hclust <- hclust(d, method="ward.D2")
+plot(wisc.pr.hclust, labels=FALSE)
+```
+```{r}
+grps <- cutree(wisc.pr.hclust, k=2)
+table(grps)
+```
+```{r}
+table(diagnosis)
+```
+Cross-table to show how many B and M reside in each of my two clusters:
+
+```{r}
+table(diagnosis, grps)
+```
+FP: 6
+TP: 165
+TN: 351
+FN:  47
+
+Sensitivity: TP/(TP+FN)
+Specificity: TN/(TN+FP)
+
+
+
+## Prediction
+
+Here we read new FNA from UM 
+
+```{r}
+new <- read.csv("new-samples")
+npc <- predict(wisc.pr, newdata=new)
+```
+
+
