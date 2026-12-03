@@ -13,22 +13,22 @@ My classwork from [BIMM143 at UC San Diego](https://bioboot.github.io/bimm143_F2
   
 - Class 09: [Structural Bioinformatics (pt1)](class09/class09)
 
-- Class 10: [Candy mini-project]()
+- Class 10: [Candy mini-project](class10/class10)
 
-- Class 11: [Structural Bioinformatics (pt2 AlphaFold)]()
+- Class 11: [Structural Bioinformatics (pt2 AlphaFold)](class11/class11)
 
-- Class 12: [Transcriptomics, RNA-Seq analysis]()
+- Class 12: [Transcriptomics, RNA-Seq analysis](class12/class12)
 
-- Class 13: [RNA-Seq mini project]()
+- Class 13: [RNA-Seq mini project](class13/class13)
 
 - Class 14: Hands-on with Git and GitHub
 
-- Class 15: [Essential UNIX for bioinformatics]()
+- Class 15: [Essential UNIX for bioinformatics](class15/class15)
 
-- Class 16: [Analyzing sequencing data in the cloud]()
+- Class 16: [Analyzing sequencing data in the cloud](class16/class16)
 
-- Class 17: [Genome informatics and high throughput sequencing]()
+- Class 17: [Genome informatics and high throughput sequencing](class17/class17)
 
-- Cass 19: [Investigating pertussis resurgence mini-project]()
+- Cass 19: [Investigating pertussis resurgence mini-project](class19/class19)
 
 - Class 20: THE END!!
