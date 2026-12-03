@@ -1,0 +1,208 @@
+---
+title: "Class 10: Candy Mini Project"
+author: "Barry"
+format: html
+---
+
+## Background
+
+Today's mini-project is all about Halloween candy with the data coming from 538 candy match-up votes.
+
+## Data Import
+
+```{r}
+candy <- read.csv("candy-data.csv", row.names=1)
+head(candy)
+```
+
+> Q1. How many different candy types are in this dataset?
+
+```{r}
+nrow(candy)
+```
+
+
+> Q2. How many fruity candy types are in the dataset?
+
+```{r}
+sum(candy$fruity)
+```
+
+> Q3. What is your favorite candy (other than Twix) in the dataset and what is it’s winpercent value?
+
+```{r}
+#rownames(candy)
+```
+```{r}
+candy["Milky Way",]$winpercent
+```
+```{r}
+candy["Almond Joy",]$winpercent
+```
+```{r}
+candy["Werther's Original Caramel",]$winpercent
+```
+
+
+> Q4. What is the winpercent value for “Kit Kat”?
+
+```{r}
+candy["Kit Kat",]$winpercent
+```
+
+> Q5. What is the winpercent value for “Tootsie Roll Snack Bars”?
+
+```{r}
+skimr::skim(candy)
+```
+
+
+> Q6. Is there any variable/column that looks to be on a different scale to the majority of the other columns in the dataset?
+
+
+> Q7. What do you think a zero and one represent for the candy$chocolate column?
+
+
+## Exploratory analysis
+
+> Q8. Plot a histogram of winpercent values using both base R and ggplot2.
+
+We can use "base R" `hist()` or **ggplot2** `geom_histogram()` here:
+
+```{r}
+hist(candy$winpercent)
+```
+
+```{r}
+library(ggplot2)
+
+ggplot(candy) +
+  aes(winpercent) +
+  geom_histogram(bins=12, fill="lightblue", col="gray") +
+  theme_bw()
+```
+
+
+
+> Q9. Is the distribution of winpercent values symmetrical?
+
+
+> Q10. Is the center of the distribution above or below 50%?
+
+```{r}
+mean(candy$winpercent)
+```
+
+```{r}
+summary(candy$winpercent)
+```
+
+
+> Q11. On average is chocolate candy higher or lower ranked than fruit candy?
+
+```{r}
+choc.inds <- candy$chocolate == 1
+choc.win  <- candy[choc.inds,]$winpercent
+
+summary(choc.win)
+```
+
+
+
+
+
+
+```{r}
+choc.inds <- as.logical(candy$chocolate)
+choc.win  <- candy[choc.inds,]$winpercent
+
+summary(choc.win)
+```
+```{r}
+fruit.inds <- as.logical(candy$fruity)
+fruit.win  <- candy[fruit.inds,]$winpercent
+
+summary(fruit.win)
+```
+
+> Q12. Is this difference statistically significant?
+
+We can do a t.test of the `fruit.win` and `choc.win` vectors to see if the difference in the means is significant:
+
+```{r}
+t.test(choc.win, fruit.win)
+```
+
+```{r}
+ans <- t.test(choc.win, fruit.win)
+
+round( ans$p.value, 10)
+```
+
+## Overall Candy Rankings
+
+
+```{r}
+my_cols=rep("black", nrow(candy))
+my_cols[as.logical(candy$chocolate)] = "chocolate"
+
+my_cols[as.logical(candy$bar)] = "brown"
+
+my_cols[as.logical(candy$fruity)] = "red"
+my_cols
+```
+
+
+## Taking a look at pricepercent
+
+```{r}
+ggplot(candy) +
+  aes(winpercent, pricepercent, label=rownames(candy)) +
+  geom_point(col=my_cols) +
+  geom_text()
+```
+
+```{r}
+library(ggrepel)
+
+ggplot(candy) +
+  aes(winpercent, pricepercent, label=rownames(candy)) +
+  geom_point(col=my_cols) +
+  geom_text_repel(col=my_cols)
+```
+
+
+## Exploring the correlation structure
+
+```{r}
+cij <- cor(candy) 
+```
+
+```{r}
+library(corrplot)
+corrplot(cij)
+```
+
+```{r}
+pca <- prcomp(candy, scale=T)
+summary(pca)
+```
+
+```{r}
+my_cols[as.logical(candy$fruity)] = "pink"
+
+ggplot(pca$x) +
+  aes(PC1, PC2, label=rownames(candy)) +
+  geom_point(col=my_cols) +
+  geom_text_repel(col=my_cols)
+  
+
+```
+
+```{r}
+ggplot(pca$rotation) +
+  aes(PC1, rownames(pca$rotation)) +
+  geom_col()
+```
+
+
