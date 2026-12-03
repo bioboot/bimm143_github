@@ -1,0 +1,10 @@
+This is just a txt file
+
+```{r}
+plot(1:10)
+```
+
+```{bash}
+pwd
+```
+
