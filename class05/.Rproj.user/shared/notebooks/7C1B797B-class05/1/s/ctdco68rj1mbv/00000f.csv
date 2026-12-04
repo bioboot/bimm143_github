@@ -1,0 +1,5 @@
+"0","ggplot(gapminder) +"
+"0","  aes(x=gdpPercap, y=lifeExp, col=continent) +"
+"0","  geom_point() +"
+"0","  facet_wrap(~continent)"
+"0",""

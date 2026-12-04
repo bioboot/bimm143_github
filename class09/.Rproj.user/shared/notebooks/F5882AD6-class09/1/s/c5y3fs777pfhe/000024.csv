@@ -1,0 +1,5 @@
+"0","pdb |> "
+"0","  select(-Total) |> "
+"0","  ggplot() +"
+"0","    aes(Xray, Molecular.Type) +"
+"0","    geom_col()"

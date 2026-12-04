@@ -1,0 +1,6 @@
+"0","url <- ""https://www.cmi-pb.org/api/v2/rnaseq?versioned_ensembl_gene_id=eq.ENSG00000277632.1"""
+"0",""
+"0","rna <- read_json(url, simplifyVector = TRUE) "
+"0","#head(rna)"
+"0","ssrna <- inner_join(rna, meta)"
+"0",""

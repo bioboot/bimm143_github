@@ -1,0 +1,8 @@
+"0","ggplot(cars) +"
+"0","  aes(x=speed, y=dist) +"
+"0","  geom_point() +"
+"0","  geom_smooth(method=""lm"", se=FALSE) +"
+"0","  theme_bw() +"
+"0","  labs(x=""Speed (MPH"", "
+"0","       y=""Stopping Distance (ft)"","
+"0","       title=""Stopping distance of some old cars"")"

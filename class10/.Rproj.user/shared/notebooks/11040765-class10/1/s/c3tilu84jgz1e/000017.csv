@@ -1,0 +1,6 @@
+"0","my_cols[as.logical(candy$fruity)] = ""pink"""
+"0",""
+"0","ggplot(pca$x) +"
+"0","  aes(PC1, PC2, label=rownames(candy)) +"
+"0","  geom_point(col=my_cols) +"
+"0","  geom_text_repel(col=my_cols)"

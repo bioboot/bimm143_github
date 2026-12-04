@@ -1,0 +1,41 @@
+"0","pdb <- read.pdb(""1TW7"")"
+"1","  Note: Accessing on-line PDB file
+"
+"1","   PDB has ALT records, taking A only, rm.alt=TRUE
+"
+"0","pdb"
+"1","
+ Call:  "
+"1",""
+"1","read.pdb(file = ""1TW7"")"
+"1",""
+"1","
+"
+"1","
+   Total Models#: 1
+     Total Atoms#: 1890,  XYZs#: 5670  Chains#: 2  (values: A B)
+
+     Protein Atoms#: 1508  (residues/Calpha atoms#: 198)
+     Nucleic acid Atoms#: 0  (residues/phosphate atoms#: 0)
+
+     Non-protein/nucleic Atoms#: 382  (residues: 382)
+     Non-protein/nucleic resid values: [ HOH (380), NA (2) ]
+
+"
+"1","   Protein sequence:
+"
+"1",""
+"1","      PQITLWQRPIVTIKIGGQLKEALLNTGADDTVLEEVNLPGRWKPKLIGGIGGFVKVRQYD
+      QVPIEICGHKVIGTVLVGPTPANVIGRNLMTQIGCTLNFPQITLWQRPIVTIKIGGQLKE
+      ALLNTGADDTVLEEVNLPGRWKPKLIGGIGGFVKVRQYDQVPIEICGHKVIGTVLVGPTP
+      ANVIGRNLMTQIGCTLNF"
+"1",""
+"1","
+
+"
+"1","+ attr: atom, xyz, seqres, helix, sheet,"
+"1","
+"
+"1","        calpha, remark, call"
+"1","
+"

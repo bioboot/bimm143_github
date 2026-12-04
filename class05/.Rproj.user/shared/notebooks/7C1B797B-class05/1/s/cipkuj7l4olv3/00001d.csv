@@ -1,0 +1,8 @@
+"0","ggplot(genes) +"
+"0","  aes(x=Condition1, y=Condition2, col=State) +"
+"0","  geom_point() +"
+"0","  scale_colour_manual( values=c(""blue"",""gray"",""red"") ) +"
+"0","  theme_bw() +"
+"0","  labs(x=""No drug"", "
+"0","       y=""Drug"","
+"0","       title=""GLP-1 Inhibitor Effects on Gene Expression"")"

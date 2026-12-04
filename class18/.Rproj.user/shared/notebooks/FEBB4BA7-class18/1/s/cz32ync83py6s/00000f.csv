@@ -1,0 +1,2 @@
+"0","cdc <- read.csv(""pertussis.csv"")"
+"0","head(cdc)"

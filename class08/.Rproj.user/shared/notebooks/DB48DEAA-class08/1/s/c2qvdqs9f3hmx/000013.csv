@@ -1,0 +1,1 @@
+"0","wisc.df <- read.csv(""WisconsinCancer.csv"", row.names=1)"

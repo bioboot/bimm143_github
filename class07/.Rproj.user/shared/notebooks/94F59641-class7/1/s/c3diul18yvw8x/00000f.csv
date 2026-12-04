@@ -1,0 +1,7 @@
+"0","ans <- NULL"
+"0",""
+"0","for(i in 1:10) { "
+"0","  #cat(i, ""\n"")"
+"0","  km <- kmeans(x, centers = i)"
+"0","  ans <- c(ans, km$tot.withinss)"
+"0","}"

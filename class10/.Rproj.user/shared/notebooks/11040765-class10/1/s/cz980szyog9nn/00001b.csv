@@ -1,0 +1,6 @@
+"0","library(ggplot2)"
+"0",""
+"0","ggplot(candy) +"
+"0","  aes(winpercent) +"
+"0","  geom_histogram(bins=12, fill=""lightblue"", col=""gray"") +"
+"0","  theme_bw()"

@@ -1,0 +1,8 @@
+"0","prot.ind <- pdb$Molecular.Type == ""Protein (only)"""
+"0","n.prot  <- pdb$Total[prot.ind]"
+"0",""
+"0","round(n.prot/n.total * 100, 2)"
+"1","[1]"
+"1"," 85.68"
+"1","
+"

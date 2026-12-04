@@ -1,0 +1,7 @@
+"0","ggplot(res) +"
+"0","  aes(log2FoldChange, -log(padj)) +"
+"0","  geom_point() +"
+"0","  geom_vline(xintercept = -2, col=""red"") +"
+"0","  geom_vline(xintercept = +2, col=""red"") +"
+"0","  geom_hline(yintercept = -log(0.05), col=""red"")"
+"0",""

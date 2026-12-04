@@ -1,0 +1,6 @@
+"0","igg |>"
+"0","  filter(antigen %in% c(""FIM2/3"", ""OVA"")) |>"
+"0","  filter(visit %in% c(1:8)) |>"
+"0","  ggplot() +"
+"0","    aes(MFI_normalised, antigen, col=infancy_vac) +"
+"0","    geom_boxplot()"

@@ -1,0 +1,4 @@
+"0","titer <- read_json(""http://cmi-pb.org/api/v5_1/plasma_ab_titer"","
+"0","                   simplifyVector = TRUE)"
+"0",""
+"0","head(titer)"

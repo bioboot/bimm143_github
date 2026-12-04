@@ -1,0 +1,4 @@
+"0","# Use first 4 PCs"
+"0","d <- dist(wisc.pr$x[,1:4])"
+"0","wisc.pr.hclust <- hclust(d, method=""ward.D2"")"
+"0","plot(wisc.pr.hclust, labels=FALSE)"

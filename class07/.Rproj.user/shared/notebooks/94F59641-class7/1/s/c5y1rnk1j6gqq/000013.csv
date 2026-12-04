@@ -1,0 +1,3 @@
+"0","plot(ans, typ=""o"","
+"0","     xlab=""Number of clusters"","
+"0","     ylab=""Total sum of Squares Distance"")"

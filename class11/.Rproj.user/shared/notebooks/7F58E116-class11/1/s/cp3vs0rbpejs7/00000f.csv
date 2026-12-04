@@ -1,0 +1,3 @@
+"0","pdb_files <- list.files(path=""HIV_monomer_03c0b/"","
+"0","                        full.names = T,"
+"0","                        pattern="".pdb"")"

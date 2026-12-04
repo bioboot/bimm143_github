@@ -1,0 +1,8 @@
+"0","n.total <- nrow(genes)"
+"0","n.up    <- sum( genes$State == ""up"" )"
+"0",""
+"0","round( (n.up/n.total*100), 2)"
+"1","[1]"
+"1"," 2.44"
+"1","
+"

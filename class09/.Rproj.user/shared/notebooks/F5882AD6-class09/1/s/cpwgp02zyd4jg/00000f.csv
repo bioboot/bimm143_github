@@ -1,0 +1,3 @@
+"0","  ggplot(pdb) +"
+"0","    aes(EM, Molecular.Type) +"
+"0","    geom_col()"

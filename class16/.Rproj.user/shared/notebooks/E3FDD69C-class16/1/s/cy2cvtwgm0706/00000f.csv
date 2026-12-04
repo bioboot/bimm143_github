@@ -1,0 +1,6 @@
+"0","s2 <- ""ATGCATGCATGCATGCATGCATGCATGC"""
+"0","nchar(s2)"
+"1","[1]"
+"1"," 28"
+"1","
+"

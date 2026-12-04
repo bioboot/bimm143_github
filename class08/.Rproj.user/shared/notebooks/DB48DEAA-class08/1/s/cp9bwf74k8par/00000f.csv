@@ -1,0 +1,2 @@
+"0","new <- read.csv(""new-samples"")"
+"0","npc <- predict(wisc.pr, newdata=new)"

@@ -1,0 +1,1 @@
+"0","filter(gapminder, year==1977, country==""Ireland"")"
