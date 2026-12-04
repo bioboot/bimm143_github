@@ -1,5 +1,5 @@
-# BIMM143
-My classwork from [BIMM143 at UC San Diego](https://bioboot.github.io/bimm143_F26/)
+# BIMM143 Portfolio
+My classwork from [BIMM143](https://bioboot.github.io/bimm143_F26/) at UC San Diego.
 
 - Class 04: [Introduction to R](class04/class04)
   

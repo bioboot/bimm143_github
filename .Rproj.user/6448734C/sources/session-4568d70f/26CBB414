@@ -3,7 +3,7 @@
     "path": "~/Desktop/courses/BIMM143/bimm143_github/README.md",
     "project_path": "README.md",
     "type": "markdown",
-    "hash": "1774846259",
+    "hash": "3894758733",
     "contents": "",
     "dirty": false,
     "created": 1796324132569.0,
@@ -12,15 +12,15 @@
     "properties": {
         "source_window_id": "",
         "Source": "Source",
-        "cursorPosition": "31,76",
-        "scrollLine": "28"
+        "cursorPosition": "1,84",
+        "scrollLine": "0"
     },
     "folds": "",
-    "lastKnownWriteTime": 1796327823,
+    "lastKnownWriteTime": 1796344855,
     "encoding": "UTF-8",
     "collab_server": "",
     "source_window": "",
-    "last_content_update": 1796327823568,
+    "last_content_update": 1796344855984,
     "read_only": false,
     "read_only_alternatives": []
 }
